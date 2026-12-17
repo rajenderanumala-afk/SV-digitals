@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SV Digitals | Bespoke Photo Album Designs</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        gold: {
+                            300: '#f0d878',
+                            400: '#e2c044',
+                            500: '#d4af37',
+                            600: '#b59224',
+                            700: '#8f721a',
+                        },
+                        studio: {
+                            bg: '#09090B',
+                            card: '#141417',
+                            border: '#27272A'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #09090B;
+            color: #F4F4F5;
+        }
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #f5e08a 0%, #d4af37 50%, #aa851c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gold-glow {
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.12);
+        }
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #09090B;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272A;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d4af37;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold-500 selection:text-black overflow-x-hidden">
+
+    <!-- Header / Navigation -->
+    <header class="fixed top-0 inset-x-0 z-50 bg-[#09090B]/90 backdrop-blur-md border-b border-studio-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-black font-serif font-bold text-lg shadow-lg shadow-gold-500/20 group-hover:scale-105 transition-transform">
+                        SV
+                    </div>
+                    <div>
+                        <span class="block text-xl font-serif font-bold tracking-wide text-white leading-none">SV Digitals</span>
+                        <span class="block text-[10px] uppercase tracking-[0.22em] text-gold-400 mt-1">Bespoke Album Studio</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-300">
+                    <a href="#home" class="hover:text-gold-400 transition-colors">Home</a>
+                    <a href="#designs" class="hover:text-gold-400 transition-colors">Album Designs</a>
+                    <a href="#process" class="hover:text-gold-400 transition-colors">How to Order</a>
+                    <a href="#contact" class="hover:text-gold-400 transition-colors">Contact</a>
+                </nav>
+
+                <!-- Action Buttons -->
+                <div class="flex items-center gap-3">
+                    <button onclick="openAdminPanel()" class="inline-flex items-center gap-2 bg-studio-card hover:bg-zinc-800 border border-gold-500/40 text-gold-400 font-medium px-3.5 py-2.5 rounded-full text-xs sm:text-sm transition-all">
+                        <i class="fa-solid fa-sliders"></i>
+                        <span class="hidden sm:inline">Admin / Manage</span>
+                    </button>
+                    <a id="navWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1EBE5D] text-black font-semibold px-4 py-2.5 rounded-full text-sm transition-all shadow-lg shadow-green-500/20">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>WhatsApp</span>
+                    </a>
+                    <!-- Mobile Menu Button -->
+                    <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl bg-studio-card border border-studio-border text-zinc-200 hover:text-gold-400">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-studio-card border-b border-studio-border px-4 pt-2 pb-5 space-y-3">
+            <a href="#home" class="mobile-nav-link block py-2 text-zinc-200 hover:text-gold-400 font-medium border-b border-zinc-800/60">Home</a>
+            <a href="#designs" class="mobile-nav-link block py-2 text-zinc-200 hover:text-gold-400 font-medium border-b border-zinc-800/60">Album Designs</a>
+            <a href="#process" class="mobile-nav-link block py-2 text-zinc-200 hover:text-gold-400 font-medium border-b border-zinc-800/60">How to Order</a>
+            <a href="#contact" class="mobile-nav-link block py-2 text-zinc-200 hover:text-gold-400 font-medium border-b border-zinc-800/60">Contact</a>
+            <button onclick="openAdminPanel(); mobileMenu.classList.add('hidden');" class="w-full inline-flex items-center justify-center gap-2 bg-zinc-800 border border-gold-500/40 text-gold-400 font-semibold px-4 py-3 rounded-xl text-sm">
+                <i class="fa-solid fa-sliders"></i>
+                <span>Admin / Manage Designs</span>
+            </button>
+            <a id="mobileWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-[#25D366] text-black font-bold px-4 py-3 rounded-xl text-sm mt-2">
+                <i class="fa-brands fa-whatsapp text-lg"></i>
+                <span>Chat on WhatsApp</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-32 pb-20 lg:pt-44 lg:pb-28 overflow-hidden">
+        <!-- Subtle Background Glow -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-gold-500/10 blur-[120px] rounded-full pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-400 text-xs font-semibold uppercase tracking-widest mb-6">
+                        <i class="fa-solid fa-crown"></i>
+                        <span>Luxury Photo Album Design Studio</span>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold text-white leading-tight mb-6">
+                        Timeless Memories, <br class="hidden sm:block">
+                        Crafted Into <span class="gold-gradient-text italic">Masterpiece</span> Albums
+                    </h1>
+                    <p class="text-base sm:text-lg text-zinc-400 max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                        Welcome to <strong class="text-white">SV Digitals</strong>. We specialize exclusively in bespoke, high-resolution photo album designing for Weddings, Engagements, Receptions, Birthdays, and House Warming celebrations.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#designs" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-gold-400 to-gold-600 hover:from-gold-300 hover:to-gold-500 text-black font-bold px-8 py-4 rounded-full transition-all shadow-lg shadow-gold-500/20">
+                            <span>Explore Designs</span>
+                            <i class="fa-solid fa-arrow-down text-sm"></i>
+                        </a>
+                        <a id="heroWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-studio-card hover:bg-zinc-800 border border-studio-border hover:border-[#25D366]/60 text-white font-semibold px-8 py-4 rounded-full transition-all">
+                            <i class="fa-brands fa-whatsapp text-[#25D366] text-xl"></i>
+                            <span>Order on WhatsApp</span>
+                        </a>
+                    </div>
+
+                    <!-- Quick Stats -->
+                    <div class="grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0 mt-12 pt-8 border-t border-zinc-800/80">
+                        <div>
+                            <p class="text-2xl font-serif font-bold text-gold-400">500+</p>
+                            <p class="text-xs text-zinc-500 mt-1">Albums Crafted</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-serif font-bold text-gold-400">5</p>
+                            <p class="text-xs text-zinc-500 mt-1">Event Categories</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-serif font-bold text-gold-400">24h</p>
+                            <p class="text-xs text-zinc-500 mt-1">Fast Preview</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Showcase Card -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-3xl overflow-hidden border border-gold-500/30 bg-studio-card p-3 gold-glow">
+                        <div class="rounded-2xl overflow-hidden relative aspect-[4/3]">
+                            <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1000&q=85" 
+                                 alt="SV Digitals Luxury Wedding Album"
+                                 onerror="this.src='https://placehold.co/800x600/141417/d4af37?text=SV+Digitals'"
+                                 class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between">
+                                <div>
+                                    <span class="text-[10px] uppercase tracking-widest text-gold-400 font-semibold">Signature Edition</span>
+                                    <p class="text-white font-serif font-bold text-lg">Royal Wedding Spread</p>
+                                </div>
+                                <span class="bg-gold-500 text-black text-xs font-bold px-3 py-1 rounded-full">12 × 36 DM</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Album Design Gallery Section -->
+    <section id="designs" class="py-20 bg-[#0D0D10] border-t border-studio-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-gold-400 text-xs font-semibold uppercase tracking-[0.25em]">Our Portfolio</span>
+                <h2 class="text-3xl sm:text-4xl font-serif font-bold text-white mt-3 mb-4">Exclusive Album Designs</h2>
+                <p class="text-zinc-400 text-sm sm:text-base">
+                    Browse our curated collection of lay-flat album designs. Tap any photo for a full preview, or click <strong class="text-white">Order on WhatsApp</strong> to send the exact design details directly to us.
+                </p>
+            </div>
+
+            <!-- Category Filter Tabs -->
+            <div id="categoryTabs" class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-12">
+                <!-- Populated dynamically via JS -->
+            </div>
+
+            <!-- Album Grid -->
+            <div id="albumGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- How to Order Section -->
+    <section id="process" class="py-20 bg-studio-bg border-t border-studio-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-xl mx-auto mb-14">
+                <span class="text-gold-400 text-xs font-semibold uppercase tracking-[0.25em]">Simple Process</span>
+                <h2 class="text-3xl sm:text-4xl font-serif font-bold text-white mt-3">How to Order Your Album</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-studio-card border border-studio-border rounded-3xl p-7 text-center hover:border-gold-500/40 transition-colors">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-gold-500/10 border border-gold-500/30 text-gold-400 flex items-center justify-center text-xl font-bold mb-5">
+                        1
+                    </div>
+                    <h3 class="text-lg font-serif font-bold text-white mb-2">Choose a Design</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">Select your favorite album layout from Wedding, Engagement, Reception, Birthday, or House Warming collections.</p>
+                </div>
+
+                <div class="bg-studio-card border border-studio-border rounded-3xl p-7 text-center hover:border-gold-500/40 transition-colors">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-gold-500/10 border border-gold-500/30 text-gold-400 flex items-center justify-center text-xl font-bold mb-5">
+                        2
+                    </div>
+                    <h3 class="text-lg font-serif font-bold text-white mb-2">Send on WhatsApp</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">Click the green WhatsApp button on any design card to instantly send us the design title, code, and price.</p>
+                </div>
+
+                <div class="bg-studio-card border border-studio-border rounded-3xl p-7 text-center hover:border-gold-500/40 transition-colors">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-gold-500/10 border border-gold-500/30 text-gold-400 flex items-center justify-center text-xl font-bold mb-5">
+                        3
+                    </div>
+                    <h3 class="text-lg font-serif font-bold text-white mb-2">Preview & Print</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">Share your photos, review the digital sheet preview we send back, and approve for studio-grade delivery.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / Footer Section -->
+    <footer id="contact" class="bg-[#0D0D10] border-t border-studio-border pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-zinc-800/80">
+                <!-- Brand Column -->
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-black font-serif font-bold text-lg">
+                            SV
+                        </div>
+                        <span class="text-2xl font-serif font-bold text-white">SV Digitals</span>
+                    </div>
+                    <p class="text-sm text-zinc-400 leading-relaxed max-w-xs">
+                        Dedicated photo album design studio crafting premium memories for every occasion with precision, elegance, and timely delivery.
+                    </p>
+                </div>
+
+                <!-- Contact Info Column -->
+                <div>
+                    <h4 class="text-sm font-semibold uppercase tracking-widest text-gold-400 mb-4">Contact Details</h4>
+                    <ul class="space-y-3 text-sm text-zinc-300">
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-gold-400 w-5 text-center"></i>
+                            <a href="tel:+919000872737" class="hover:text-gold-400 transition-colors font-medium">+91 90008 72737</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-brands fa-whatsapp text-[#25D366] w-5 text-center text-lg"></i>
+                            <a id="footerWhatsappLink" href="#" target="_blank" rel="noopener noreferrer" class="hover:text-[#25D366] transition-colors">WhatsApp: +91 90008 72737</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-location-dot text-gold-400 w-5 text-center"></i>
+                            <span>Hyderabad, Telangana, India</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Direct WhatsApp CTA Column -->
+                <div>
+                    <h4 class="text-sm font-semibold uppercase tracking-widest text-gold-400 mb-4">Start Your Order</h4>
+                    <p class="text-sm text-zinc-400 mb-4">Have your photos ready? Send us a direct message on WhatsApp to get started today.</p>
+                    <a id="footerWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1EBE5D] text-black font-bold px-6 py-3 rounded-full text-sm transition-all shadow-lg shadow-green-500/20">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>Message on WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+                <p>&copy; <span id="currentYear"></span> SV Digitals. All rights reserved.</p>
+                <p>Designed exclusively for Photo Album Works &amp; Studios.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a id="floatingWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"
+       class="fixed bottom-6 right-6 z-40 w-14 h-14 bg-[#25D366] hover:bg-[#1EBE5D] text-black rounded-full shadow-2xl shadow-green-500/30 flex items-center justify-center transition-transform hover:scale-110">
+        <i class="fa-brands fa-whatsapp text-3xl"></i>
+    </a>
+
+    <!-- Lightbox Preview Modal -->
+    <div id="lightboxModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/90 backdrop-blur-sm p-4">
+        <div class="relative w-full max-w-4xl bg-studio-card border border-gold-500/30 rounded-3xl overflow-hidden shadow-2xl">
+            <button onclick="closeLightbox()" aria-label="Close Preview" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-black/70 hover:bg-gold-500 text-white hover:text-black flex items-center justify-center transition-colors border border-zinc-700">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <div class="grid grid-cols-1 md:grid-cols-12">
+                <div class="md:col-span-7 bg-black flex items-center justify-center min-h-[260px] max-h-[70vh]">
+                    <img id="modalImage" src="" alt="Album Preview" class="w-full h-full object-contain max-h-[70vh]">
+                </div>
+                <div class="md:col-span-5 p-6 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-2 mb-3">
+                            <span id="modalCategory" class="text-xs font-semibold uppercase tracking-widest text-gold-400"></span>
+                            <span class="text-zinc-600">•</span>
+                            <span id="modalCode" class="text-xs font-bold text-zinc-400"></span>
+                        </div>
+                        <h3 id="modalTitle" class="text-2xl font-serif font-bold text-white mb-3"></h3>
+                        <p id="modalDescription" class="text-sm text-zinc-400 leading-relaxed mb-6"></p>
+
+                        <div class="space-y-2.5 border-t border-zinc-800 pt-4 text-sm text-zinc-300">
+                            <div class="flex justify-between items-center">
+                                <span class="text-zinc-500">Price:</span>
+                                <span id="modalPrice" class="text-xl font-bold text-gold-400"></span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-zinc-500">Album Size:</span>
+                                <span id="modalSize" class="font-medium"></span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-zinc-500">Sheet Count:</span>
+                                <span id="modalSheets" class="font-medium"></span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-zinc-500">Paper Finish:</span>
+                                <span id="modalFinish" class="font-medium"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a id="modalWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="mt-8 w-full inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1EBE5D] text-black font-bold py-3.5 px-4 rounded-xl transition-all">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        <span>Order on WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin / Manage Panel Modal -->
+    <div id="adminModal" class="fixed inset-0 z-[110] hidden items-center justify-center bg-black/90 backdrop-blur-sm p-4">
+        <div class="relative w-full max-w-4xl max-h-[90vh] bg-studio-card border border-gold-500/30 rounded-3xl overflow-hidden shadow-2xl flex flex-col">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between px-6 py-5 border-b border-studio-border bg-[#0F0F12]">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-gold-500/15 text-gold-400 flex items-center justify-center border border-gold-500/30">
+                        <i class="fa-solid fa-sliders"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-serif font-bold text-white leading-tight">Admin / Manage Designs</h4>
+                        <p class="text-xs text-zinc-400">Changes save automatically in this browser (localStorage).</p>
+                    </div>
+                </div>
+                <button onclick="closeAdminPanel()" aria-label="Close Admin Panel" class="w-9 h-9 rounded-full bg-zinc-800 hover:bg-gold-500 text-zinc-200 hover:text-black flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body (Scrollable) -->
+            <div class="p-6 overflow-y-auto space-y-8 flex-1">
+                <!-- Status Toast Message -->
+                <div id="adminToast" class="hidden px-4 py-3 rounded-xl text-sm font-medium bg-gold-500/15 border border-gold-500/40 text-gold-300"></div>
+
+                <!-- Add New Design Form -->
+                <form id="addDesignForm" onsubmit="handleAddDesign(event)" class="bg-[#0F0F12] border border-studio-border rounded-2xl p-5 sm:p-6 space-y-4">
+                    <h5 class="text-base font-serif font-bold text-gold-400 flex items-center gap-2">
+                        <i class="fa-solid fa-plus-circle"></i> Add New Album Design
+                    </h5>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs text-zinc-400 mb-1.5 font-medium">Design Title *</label>
+                            <input type="text" id="newTitle" required placeholder="e.g., Royal Gold Wedding" class="w-full bg-studio-card border border-studio-border focus:border-gold-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-zinc-400 mb-1.5 font-medium">Category *</label>
+                            <select id="newCategory" required class="w-full bg-studio-card border border-studio-border focus:border-gold-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                                <option value="Wedding">Wedding</option>
+                                <option value="Engagement">Engagement</option>
+                                <option value="Reception">Reception</option>
+                                <option value="Birthday">Birthday</option>
+                                <option value="House Warming">House Warming</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs text-zinc-400 mb-1.5 font-medium">Price (Amount in ₹) *</label>
+                            <input type="text" id="newPrice" required placeholder="e.g., ₹3,500" class="w-full bg-studio-card border border-studio-border focus:border-gold-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs text-zinc-400 mb-1.5 font-medium">Size</label>
+                                <input type="text" id="newSize" placeholder="12 × 36 DM" value="12 × 36 DM" class="w-full bg-studio-card border border-studio-border focus:border-gold-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-zinc-400 mb-1.5 font-medium">Sheets</label>
+                                <input type="text" id="newSheets" placeholder="40 Sheets" value="40 Sheets" class="w-full bg-studio-card border border-studio-border focus:border-gold-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+                        <div>
+                            <label class="block text-xs text-zinc-400 mb-1.5 font-medium">Upload Image (Phone / PC)</label>
+                            <input type="file" id="newImageFile" accept="image/*" class="w-full text-xs text-zinc-300 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-gold-500/20 file:text-gold-400 hover:file:bg-gold-500/30 bg-studio-card border border-studio-border rounded-xl p-1.5">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-zinc-400 mb-1.5 font-medium">OR Paste Image URL</label>
+                            <input type="url" id="newImageUrl" placeholder="https://example.com/album.jpg" class="w-full bg-studio-card border border-studio-border focus:border-gold-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                        </div>
+                    </div>
+
+                    <div class="pt-2 flex justify-end">
+                        <button type="submit" class="inline-flex items-center gap-2 bg-gradient-to-r from-gold-400 to-gold-600 hover:from-gold-300 hover:to-gold-500 text-black font-bold px-6 py-2.5 rounded-xl text-sm transition-all">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                            <span>Add Design</span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Existing Designs Manager -->
+                <div class="space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <h5 class="text-base font-serif font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-layer-group text-gold-400"></i> Manage Existing Designs (<span id="adminDesignCount">0</span>)
+                        </h5>
+                        <button type="button" onclick="resetToDefaults()" class="inline-flex items-center gap-1.5 bg-zinc-800 hover:bg-red-500/20 text-zinc-300 hover:text-red-400 border border-zinc-700 hover:border-red-500/40 text-xs font-semibold px-3.5 py-2 rounded-xl transition-all">
+                            <i class="fa-solid fa-rotate-left"></i>
+                            <span>Reset to Default Designs</span>
+                        </button>
+                    </div>
+
+                    <div id="adminDesignsList" class="space-y-3">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        /**
+         * ====================================================================
+         * CENTRAL STUDIO CONFIGURATION
+         * ====================================================================
+         */
+        const STUDIO_CONFIG = {
+            studioName: "SV Digitals",
+            tagline: "Bespoke Album Designs",
+            whatsappNumber: "919000872737",
+            displayPhone: "+91 90008 72737",
+            location: "Hyderabad, Telangana, India"
+        };
+
+        const CATEGORIES = ["All", "Wedding", "Engagement", "Reception", "Birthday", "House Warming"];
+        const STORAGE_KEY = "sv_digitals_album_designs_v1";
+
+        /**
+         * Default Album Designs Collection
+         */
+        const DEFAULT_ALBUM_DESIGNS = [
+            {
+                id: 1,
+                code: "WD-01",
+                title: "Royal Gold Wedding Edition",
+                category: "Wedding",
+                price: "₹4,500",
+                description: "Regal lay-flat wedding spreads featuring subtle gold foil accents, panoramic ceremony storytelling, and balanced white space.",
+                size: "12 × 36 DM",
+                sheets: "40 Sheets",
+                finish: "Silky Matte / Velvet",
+                image: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=900&q=80"
+            },
+            {
+                id: 2,
+                code: "WD-02",
+                title: "Traditional Heritage Wedding",
+                category: "Wedding",
+                price: "₹5,500",
+                description: "Timeless editorial design crafted for rich cultural rituals, vibrant bridal portraits, and full-bleed double-page spreads.",
+                size: "12 × 36 DM",
+                sheets: "50 Sheets",
+                finish: "Metallic Gloss",
+                image: "https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=900&q=80"
+            },
+            {
+                id: 3,
+                code: "EG-01",
+                title: "Classic Engagement Story",
+                category: "Engagement",
+                price: "₹2,800",
+                description: "Soft pastel editorial templates highlighting ring ceremony close-ups, candid couple moments, and romantic typography.",
+                size: "12 × 36 DM",
+                sheets: "25 Sheets",
+                finish: "Fine Art Matte",
+                image: "https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=900&q=80"
+            },
+            {
+                id: 4,
+                code: "EG-02",
+                title: "Modern Minimalist Engagement",
+                category: "Engagement",
+                price: "₹2,400",
+                description: "Clean magazine-inspired layout with generous margins and crisp framing tailored for contemporary couple shoots.",
+                size: "12 × 30 DM",
+                sheets: "20 Sheets",
+                finish: "Silky Matte",
+                image: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=80"
+            },
+            {
+                id: 5,
+                code: "RC-01",
+                title: "Luxury Reception Night",
+                category: "Reception",
+                price: "₹3,500",
+                description: "Dramatic dark-toned spreads designed to make evening stage lighting, grand portraits, and dance floor captures pop.",
+                size: "12 × 36 DM",
+                sheets: "30 Sheets",
+                finish: "Crystal Gloss",
+                image: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=80"
+            },
+            {
+                id: 6,
+                code: "BD-01",
+                title: "Vibrant Birthday Memories",
+                category: "Birthday",
+                price: "₹2,200",
+                description: "Joyful and energetic collage layouts tailored for first birthdays, milestone celebrations, and family party highlights.",
+                size: "12 × 30 DM",
+                sheets: "20 Sheets",
+                finish: "Feather Gloss",
+                image: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=900&q=80"
+            },
+            {
+                id: 7,
+                code: "HW-01",
+                title: "Elegant House Warming Keepsake",
+                category: "House Warming",
+                price: "₹2,800",
+                description: "Warm and inviting spreads showcasing architectural home interiors, traditional blessings, and family gathering portraits.",
+                size: "12 × 36 DM",
+                sheets: "25 Sheets",
+                finish: "Soft Matte",
+                image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80"
+            },
+            {
+                id: 8,
+                code: "HW-02",
+                title: "New Beginnings Home Album",
+                category: "House Warming",
+                price: "₹2,400",
+                description: "Clean modern framing ideal for capturing your new home's interiors, decor details, and celebration moments.",
+                size: "12 × 30 DM",
+                sheets: "20 Sheets",
+                finish: "Velvet Matte",
+                image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80"
+            }
+        ];
+
+        // Load / Save Designs in localStorage
+        function loadDesigns() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed)) return parsed;
+                }
+            } catch (e) {
+                console.error("Failed to load designs from localStorage:", e);
+            }
+            return JSON.parse(JSON.stringify(DEFAULT_ALBUM_DESIGNS));
+        }
+
+        function saveDesigns() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(ALBUM_DESIGNS));
+            } catch (e) {
+                console.error("Failed to save designs to localStorage:", e);
+                showAdminToast("Storage limit reached. Try using an Image URL instead of a large file.", true);
+            }
+        }
+
+        let ALBUM_DESIGNS = loadDesigns();
+        let activeCategory = "All";
+
+        function getWhatsAppUrl(message) {
+            return `https://wa.me/${STUDIO_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+        }
+
+        // Render Category Filter Tabs
+        function renderCategoryTabs() {
+            const container = document.getElementById('categoryTabs');
+            container.innerHTML = CATEGORIES.map(cat => {
+                const isActive = cat === activeCategory;
+                return `
+                    <button onclick="setCategory('${cat}')"
+                        class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all border ${
+                            isActive
+                                ? 'bg-gold-500 text-black border-gold-500 shadow-lg shadow-gold-500/20'
+                                : 'bg-studio-card text-zinc-300 border-studio-border hover:border-gold-500/50 hover:text-gold-400'
+                        }">
+                        ${cat}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function setCategory(cat) {
+            activeCategory = cat;
+            renderCategoryTabs();
+            renderAlbums();
+        }
+
+        // Render Album Design Cards
+        function renderAlbums() {
+            const grid = document.getElementById('albumGrid');
+            const filtered = activeCategory === 'All' 
+                ? ALBUM_DESIGNS 
+                : ALBUM_DESIGNS.filter(item => item.category === activeCategory);
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 text-zinc-500">No designs found in this category yet.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(album => {
+                const waText = `Hello ${STUDIO_CONFIG.studioName}! I would like to order this album design:\nDesign Title: ${album.title}\nDesign Code: ${album.code}\nCategory: ${album.category}\nPrice: ${album.price}\nSize: ${album.size} (${album.sheets})\nPlease share next steps.`;
+                const waLink = getWhatsAppUrl(waText);
+
+                return `
+                    <div class="group bg-studio-card border border-studio-border rounded-3xl overflow-hidden hover:border-gold-500/50 transition-all duration-300 flex flex-col">
+                        <!-- Image Container -->
+                        <div class="relative h-60 sm:h-64 overflow-hidden cursor-pointer bg-zinc-900" onclick="openLightbox(${album.id})">
+                            <img src="${album.image}" alt="${album.title}"
+                                onerror="this.src='https://placehold.co/800x600/141417/d4af37?text=${encodeURIComponent(album.code || 'SV')}'"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            
+                            <!-- Code Badge -->
+                            <div class="absolute top-3 left-3 bg-black/75 backdrop-blur-sm text-gold-400 text-xs font-bold px-3 py-1.5 rounded-full border border-gold-500/30 tracking-wider">
+                                ${album.code}
+                            </div>
+                            <!-- Price Badge -->
+                            <div class="absolute top-3 right-3 bg-gold-500 text-black text-xs sm:text-sm font-bold px-3 py-1.5 rounded-full shadow-lg">
+                                ${album.price || 'Contact'}
+                            </div>
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <span class="bg-black/80 text-white text-xs font-semibold px-4 py-2 rounded-full border border-zinc-600 flex items-center gap-2">
+                                    <i class="fa-solid fa-expand text-gold-400"></i> Preview Details
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Card Content -->
+                        <div class="p-5 sm:p-6 flex flex-col flex-grow justify-between">
+                            <div>
+                                <div class="flex items-center justify-between text-xs text-zinc-400 mb-2">
+                                    <span class="text-gold-400 font-semibold uppercase tracking-wider">${album.category}</span>
+                                    <span>${album.size} • ${album.sheets}</span>
+                                </div>
+                                <h4 class="text-lg font-serif font-bold text-white group-hover:text-gold-400 transition-colors mb-2 cursor-pointer" onclick="openLightbox(${album.id})">
+                                    ${album.title}
+                                </h4>
+                                <p class="text-xs text-zinc-400 leading-relaxed mb-4 line-clamp-2">
+                                    ${album.description || 'Custom luxury album layout designed with studio-grade print precision.'}
+                                </p>
+                                <div class="flex items-center justify-between border-t border-zinc-800/80 pt-3 mb-4">
+                                    <span class="text-xs text-zinc-500 uppercase tracking-wider">Price</span>
+                                    <span class="text-lg font-bold text-gold-400">${album.price || 'On Request'}</span>
+                                </div>
+                            </div>
+
+                            <a href="${waLink}" target="_blank" rel="noopener noreferrer"
+                                class="w-full inline-flex items-center justify-center gap-2 bg-[#25D366]/10 hover:bg-[#25D366] text-[#25D366] hover:text-black border border-[#25D366]/40 font-semibold py-3 px-4 rounded-xl text-sm transition-all">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                                <span>Order on WhatsApp</span>
+                            </a>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Lightbox Preview Functions
+        function openLightbox(id) {
+            const album = ALBUM_DESIGNS.find(a => a.id === id);
+            if (!album) return;
+
+            document.getElementById('modalImage').src = album.image;
+            document.getElementById('modalCategory').textContent = album.category;
+            document.getElementById('modalTitle').textContent = album.title;
+            document.getElementById('modalCode').textContent = album.code;
+            document.getElementById('modalDescription').textContent = album.description || 'Custom luxury album layout designed with studio-grade print precision.';
+            document.getElementById('modalPrice').textContent = album.price || 'On Request';
+            document.getElementById('modalSize').textContent = album.size;
+            document.getElementById('modalSheets').textContent = album.sheets;
+            document.getElementById('modalFinish').textContent = album.finish || 'Premium Matte / Gloss';
+
+            const waText = `Hello ${STUDIO_CONFIG.studioName}! I would like to order this album design:\nDesign Title: ${album.title}\nDesign Code: ${album.code}\nCategory: ${album.category}\nPrice: ${album.price}\nSize: ${album.size} (${album.sheets})\nPlease share next steps.`;
+            document.getElementById('modalWhatsappBtn').href = getWhatsAppUrl(waText);
+
+            const modal = document.getElementById('lightboxModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('lightboxModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // Admin Panel Functions
+        function showAdminToast(message, isError = false) {
+            const toast = document.getElementById('adminToast');
+            toast.textContent = message;
+            toast.className = `px-4 py-3 rounded-xl text-sm font-medium border ${
+                isError 
+                ? 'bg-red-500/15 border-red-500/40 text-red-300' 
+                : 'bg-gold-500/15 border-gold-500/40 text-gold-300'
+            }`;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 3500);
+        }
+
+        function openAdminPanel() {
+            renderAdminList();
+            const modal = document.getElementById('adminModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeAdminPanel() {
+            const modal = document.getElementById('adminModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function renderAdminList() {
+            const list = document.getElementById('adminDesignsList');
+            document.getElementById('adminDesignCount').textContent = ALBUM_DESIGNS.length;
+
+            if (ALBUM_DESIGNS.length === 0) {
+                list.innerHTML = `<div class="text-center py-8 text-zinc-500 text-sm bg-[#0F0F12] rounded-2xl border border-studio-border">No designs available. Add a new design above or click Reset to Default Designs.</div>`;
+                return;
+            }
+
+            list.innerHTML = ALBUM_DESIGNS.map(album => `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#0F0F12] border border-studio-border rounded-2xl p-3.5 hover:border-zinc-700 transition-all">
+                    <div class="flex items-center gap-3.5 min-w-0">
+                        <img src="${album.image}" alt="${album.title}"
+                            onerror="this.src='https://placehold.co/120x120/141417/d4af37?text=SV'"
+                            class="w-16 h-16 rounded-xl object-cover shrink-0 border border-zinc-800">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2 mb-0.5">
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-gold-500/15 text-gold-400 border border-gold-500/20">${album.code}</span>
+                                <span class="text-[11px] text-zinc-400 uppercase tracking-wide">${album.category}</span>
+                            </div>
+                            <h6 class="text-sm font-semibold text-white truncate">${album.title}</h6>
+                            <p class="text-xs text-zinc-500">${album.size} • ${album.sheets}</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2.5 sm:shrink-0">
+                        <div class="flex items-center gap-1.5">
+                            <label class="text-[11px] text-zinc-500">Price:</label>
+                            <input type="text" value="${album.price || ''}" 
+                                onchange="updateDesignPrice(${album.id}, this.value)"
+                                class="w-28 bg-studio-card border border-studio-border focus:border-gold-500 rounded-lg px-2.5 py-1.5 text-sm text-gold-400 font-semibold outline-none">
+                        </div>
+                        <button type="button" onclick="deleteDesign(${album.id})" title="Delete Design"
+                            class="p-2 rounded-lg bg-red-500/10 hover:bg-red-500 text-red-400 hover:text-white border border-red-500/30 transition-colors">
+                            <i class="fa-solid fa-trash text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateDesignPrice(id, newPrice) {
+            const album = ALBUM_DESIGNS.find(a => a.id === id);
+            if (!album) return;
+            album.price = newPrice.trim() || "On Request";
+            saveDesigns();
+            renderAlbums();
+            showAdminToast(`Updated price for "${album.title}" to ${album.price}.`);
+        }
+
+        function deleteDesign(id) {
+            const album = ALBUM_DESIGNS.find(a => a.id === id);
+            if (!album) return;
+            ALBUM_DESIGNS = ALBUM_DESIGNS.filter(a => a.id !== id);
+            saveDesigns();
+            renderAdminList();
+            renderAlbums();
+            showAdminToast(`Deleted "${album.title}".`);
+        }
+
+        function resetToDefaults() {
+            ALBUM_DESIGNS = JSON.parse(JSON.stringify(DEFAULT_ALBUM_DESIGNS));
+            saveDesigns();
+            renderAdminList();
+            renderAlbums();
+            showAdminToast("All default album designs have been restored.");
+        }
+
+        function handleAddDesign(event) {
+            event.preventDefault();
+            const title = document.getElementById('newTitle').value.trim();
+            const category = document.getElementById('newCategory').value;
+            const price = document.getElementById('newPrice').value.trim();
+            const size = document.getElementById('newSize').value.trim() || "12 × 36 DM";
+            const sheetsRaw = document.getElementById('newSheets').value.trim() || "40 Sheets";
+            const sheets = sheetsRaw.toLowerCase().includes('sheet') ? sheetsRaw : `${sheetsRaw} Sheets`;
+            const imageUrl = document.getElementById('newImageUrl').value.trim();
+            const imageFile = document.getElementById('newImageFile').files[0];
+
+            const prefixMap = {
+                "Wedding": "WD",
+                "Engagement": "EG",
+                "Reception": "RC",
+                "Birthday": "BD",
+                "House Warming": "HW"
+            };
+            const code = `${prefixMap[category] || "SV"}-${String(Date.now()).slice(-2)}`;
+
+            const finalizeAdd = (imgSrc) => {
+                const newDesign = {
+                    id: Date.now(),
+                    code,
+                    title,
+                    category,
+                    price,
+                    description: `Custom ${category.toLowerCase()} album design crafted by ${STUDIO_CONFIG.studioName}.`,
+                    size,
+                    sheets,
+                    finish: "Premium Matte / Gloss",
+                    image: imgSrc
+                };
+                ALBUM_DESIGNS.unshift(newDesign);
+                saveDesigns();
+                renderAdminList();
+                renderAlbums();
+                document.getElementById('addDesignForm').reset();
+                document.getElementById('newSize').value = "12 × 36 DM";
+                document.getElementById('newSheets').value = "40 Sheets";
+                showAdminToast(`Added "${title}" successfully!`);
+            };
+
+            if (imageFile) {
+                const reader = new FileReader();
+                reader.onload = (e) => finalizeAdd(e.target.result);
+                reader.onerror = () => showAdminToast("Could not read image file. Please try again.", true);
+                reader.readAsDataURL(imageFile);
+            } else if (imageUrl) {
+                finalizeAdd(imageUrl);
+            } else {
+                finalizeAdd(`https://placehold.co/800x600/141417/d4af37?text=${encodeURIComponent(code)}`);
+            }
+        }
+
+        // Mobile Menu Toggle & General Event Listeners
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        document.getElementById('lightboxModal').addEventListener('click', (e) => {
+            if (e.target.id === 'lightboxModal') closeLightbox();
+        });
+        document.getElementById('adminModal').addEventListener('click', (e) => {
+            if (e.target.id === 'adminModal') closeAdminPanel();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeLightbox();
+                closeAdminPanel();
+            }
+        });
+
+        // Initialize Page
+        window.addEventListener('DOMContentLoaded', () => {
+            const generalWaUrl = getWhatsAppUrl(`Hello ${STUDIO_CONFIG.studioName}! I would like to inquire about your photo album designs.`);
+            document.getElementById('navWhatsappBtn').href = generalWaUrl;
+            document.getElementById('mobileWhatsappBtn').href = generalWaUrl;
+            document.getElementById('heroWhatsappBtn').href = generalWaUrl;
+            document.getElementById('footerWhatsappLink').href = generalWaUrl;
+            document.getElementById('footerWhatsappBtn').href = generalWaUrl;
+            document.getElementById('floatingWhatsappBtn').href = generalWaUrl;
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+            renderCategoryTabs();
+            renderAlbums();
+        });
+    </script>
+</body>
+</html>
